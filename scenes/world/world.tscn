@@ -3,7 +3,13 @@
 [ext_resource type="Script" uid="uid://xr07imqsxw70" path="res://scenes/world/world.gd" id="1_1fp7r"]
 [ext_resource type="Texture2D" uid="uid://r8c1mr31dunb" path="res://assets/textures/backgrounds/map-background.png" id="1_dphjl"]
 [ext_resource type="PackedScene" uid="uid://c6wadhpdu25p3" path="res://scenes/player/player.tscn" id="2_sl2e5"]
+[ext_resource type="Script" uid="uid://co2n536okqmdi" path="res://resources/enemy_data.gd" id="2_t5ptc"]
+[ext_resource type="Resource" uid="uid://syd2x63gm30v" path="res://resources/enemies/blob.tres" id="3_bq33v"]
 [ext_resource type="PackedScene" uid="uid://cm44fr4v3gt3l" path="res://scenes/ui/ui.tscn" id="4_6m72w"]
+[ext_resource type="Resource" uid="uid://b0rbi4uw5fylw" path="res://resources/enemies/zombie.tres" id="4_gb53w"]
+[ext_resource type="Resource" uid="uid://ydrhchjw7xse" path="res://resources/enemies/vampire.tres" id="5_5qq27"]
+[ext_resource type="Resource" uid="uid://drk1gqgeg7l0u" path="res://resources/enemies/gargoyle.tres" id="6_dlabj"]
+[ext_resource type="Resource" uid="uid://cqx1baomteg4p" path="res://resources/enemies/skeleton.tres" id="7_srmg5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(10, 270)
@@ -14,6 +20,7 @@ size = Vector2(360, 10)
 [node name="World" type="Node2D" unique_id=855640128]
 y_sort_enabled = true
 script = ExtResource("1_1fp7r")
+enemies = Array[ExtResource("2_t5ptc")]([ExtResource("3_bq33v"), ExtResource("4_gb53w"), ExtResource("5_5qq27"), ExtResource("6_dlabj"), ExtResource("7_srmg5")])
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1433629534]
 texture = ExtResource("1_dphjl")
@@ -67,13 +74,13 @@ position = Vector2(170, -5)
 shape = SubResource("RectangleShape2D_yf5fn")
 metadata/_edit_lock_ = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270330083]
-
-[node name="UI" parent="CanvasLayer" unique_id=187529859 instance=ExtResource("4_6m72w")]
-
 [node name="SpawnTimer" type="Timer" parent="." unique_id=820469989]
 wait_time = 7.0
 autostart = true
 
+[node name="UI" parent="." unique_id=187529859 node_paths=PackedStringArray("player") instance=ExtResource("4_6m72w")]
+player = NodePath("../Player")
+
 [connection signal="shot" from="Player" to="." method="_on_player_shot"]
 [connection signal="timeout" from="SpawnTimer" to="." method="_spawn_enemies"]
+[connection signal="restart_requested" from="UI" to="." method="_on_ui_restart_requested"]

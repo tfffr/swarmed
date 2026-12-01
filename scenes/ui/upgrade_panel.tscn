@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dbel4oet8ob4h"]
+
+[node name="UpgradePanel" type="TextureRect" unique_id=1073447467]
+offset_right = 40.0
+offset_bottom = 40.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://syd2x63gm30v"]
+
+[ext_resource type="Script" uid="uid://co2n536okqmdi" path="res://resources/enemy_data.gd" id="1_m8whk"]
+[ext_resource type="Texture2D" uid="uid://dtqqa4ubttwpe" path="res://assets/textures/characters/blob.png" id="2_na82j"]
+
+[sub_resource type="Curve" id="Curve_gb53w"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4979757, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[resource]
+script = ExtResource("1_m8whk")
+texture = ExtResource("2_na82j")
+frequency = SubResource("Curve_gb53w")
+metadata/_custom_type_script = "uid://co2n536okqmdi"

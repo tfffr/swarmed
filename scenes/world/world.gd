@@ -1,6 +1,8 @@
 class_name World
 extends Node2D
 
+signal game_reset
+
 const BULLET_BLUEPRINT := preload("res://scenes/bullet/bullet.tscn")
 const DAMAGE_LABEL_INDICATOR_BLUEPRINT := preload(
 	"res://scenes/damage_label_indicator/damage_label_indicator.tscn"
@@ -9,18 +11,17 @@ const EXPLOSION_BLUEPRINT := preload("res://scenes/explosion/explosion.tscn")
 const ENEMY_BLUEPRINT := preload("res://scenes/enemy/enemy.tscn")
 const COIN_BLUEPRINT := preload("res://scenes/coin/coin.tscn")
 
+const coins_random_range := 5.
+
+@export var enemies: Array[EnemyData]
+
 @onready var player: Player = $Player
-@onready var stamina_bar: Control = $CanvasLayer/UI/ProgressBar
-@onready var coins_label: Control = $CanvasLayer/UI/CoinsLabel
+@onready var ui: UI = $UI
 
 
 func _ready() -> void:
 	_spawn_enemies()
-
-
-func _physics_process(_delta: float) -> void:
-	stamina_bar.value = player.current_stamina
-	coins_label.text = "Coins: " + str(player.coins_collected)
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 
 
 func _spawn_enemies() -> void:
@@ -31,6 +32,16 @@ func _spawn_enemies() -> void:
 		enemy.player = player
 		enemy.global_position = player.get_random_spawn_position()
 		add_child(enemy)
+		enemy.setup(_pick_random_enemy())
+
+
+func _pick_random_enemy() -> EnemyData:
+	var weights: PackedFloat32Array
+	for enemy in enemies:
+		weights.append(enemy.frequency.sample(ui.get_game_progress()))
+	var rng := RandomNumberGenerator.new()
+	var enemy_data := enemies[rng.rand_weighted(weights)]
+	return enemy_data
 
 
 func _on_player_shot(
@@ -57,13 +68,24 @@ func _on_enemy_damage_received(
 
 
 func _on_enemy_splash_damage(
-	enemy_position: Vector2, amount: int, reward_type: Coin.CoinType
+	enemy_position: Vector2,
+	amount: int,
+	reward_type: Coin.CoinType,
+	coins_dropped: int,
 ) -> void:
 	var explosion: Explosion = EXPLOSION_BLUEPRINT.instantiate()
 	explosion.splash_damage = amount
 	explosion.global_position = enemy_position
 	add_child.call_deferred(explosion)
-	var coin: Coin = COIN_BLUEPRINT.instantiate()
-	coin.type = reward_type
-	coin.global_position = enemy_position
-	add_child.call_deferred(coin)
+	for i in coins_dropped:
+		var coin: Coin = COIN_BLUEPRINT.instantiate()
+		coin.type = reward_type
+		var rand_position_x := randf_range(-coins_random_range, coins_random_range)
+		var rand_position_y := randf_range(-coins_random_range, coins_random_range)
+		var rand_position := Vector2(rand_position_x, rand_position_y)
+		coin.global_position = enemy_position + rand_position
+		add_child.call_deferred(coin)
+
+
+func _on_ui_restart_requested() -> void:
+	game_reset.emit()

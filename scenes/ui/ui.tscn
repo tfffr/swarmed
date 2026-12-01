@@ -1,40 +1,193 @@
 [gd_scene format=3 uid="uid://cm44fr4v3gt3l"]
 
+[ext_resource type="Script" uid="uid://dq881ss2rpu73" path="res://scenes/ui/ui.gd" id="1_pfayw"]
 [ext_resource type="FontFile" uid="uid://di8cfisxjfcj7" path="res://assets/fonts/my 3x5 tiny mono pixel font.ttf" id="1_u7n8c"]
+[ext_resource type="Texture2D" uid="uid://caxqxb26umr5n" path="res://assets/textures/ui/ui_clock.png" id="2_f5cxw"]
+[ext_resource type="Texture2D" uid="uid://bk5jg2h75lt45" path="res://assets/textures/ui/ui_coin.png" id="3_aac20"]
+[ext_resource type="Texture2D" uid="uid://beni5rpkov8c5" path="res://assets/textures/ui/ui_heart.png" id="4_0dwhk"]
+[ext_resource type="Texture2D" uid="uid://b3v4l8v4egxla" path="res://assets/textures/ui/stamina.png" id="5_pfayw"]
+[ext_resource type="Texture2D" uid="uid://cx85fxnf26sok" path="res://assets/textures/ui/restart-panel.png" id="7_7vp6q"]
+[ext_resource type="Texture2D" uid="uid://dqrk7hagymlrq" path="res://assets/textures/backgrounds/game-over.png" id="8_jcn1r"]
+[ext_resource type="PackedScene" uid="uid://u5oxjbpqo8mq" path="res://scenes/ui/game_button.tscn" id="9_uegxj"]
+[ext_resource type="Texture2D" uid="uid://c2rrjef0jh6fg" path="res://assets/textures/backgrounds/game-won.png" id="9_y220t"]
 
-[node name="UI" type="Control" unique_id=187529859]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(1, 1, 0, 0.19607843)
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1489210608]
-layout_mode = 0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(1, 1, 0, 0.67058825)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jcn1r"]
+bg_color = Color(1, 0, 0, 0.19607843)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y220t"]
+bg_color = Color(1, 0, 0, 0.67058825)
+
+[node name="UI" type="CanvasLayer" unique_id=596170979]
+process_mode = 3
+script = ExtResource("1_pfayw")
+
+[node name="StaminaBar" type="ProgressBar" parent="." unique_id=1489210608]
 offset_left = 4.0
 offset_top = 197.0
 offset_right = 104.0
 offset_bottom = 210.0
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 6
+theme_override_styles/background = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yf5fn")
 
-[node name="StaminaLabel" type="Label" parent="." unique_id=1197284084]
+[node name="StaminaImage" type="TextureRect" parent="StaminaBar" unique_id=719340547]
 layout_mode = 0
-offset_left = 7.0
-offset_top = 201.0
-offset_right = 35.0
-offset_bottom = 209.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 10.0
+offset_bottom = 10.0
+texture = ExtResource("5_pfayw")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=675016022]
+offset_left = 4.0
+offset_top = 180.0
+offset_right = 104.0
+offset_bottom = 193.0
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 6
-text = "Stamina"
+theme_override_styles/background = SubResource("StyleBoxFlat_jcn1r")
+theme_override_styles/fill = SubResource("StyleBoxFlat_y220t")
+
+[node name="HealthImage" type="TextureRect" parent="HealthBar" unique_id=308566721]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 10.0
+offset_bottom = 10.0
+texture = ExtResource("4_0dwhk")
 
 [node name="CoinsLabel" type="Label" parent="." unique_id=746140414]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 3.0
-offset_right = 57.0
-offset_bottom = 26.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 18.0
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("1_u7n8c")
-theme_override_font_sizes/font_size = 10
-text = "Coins: 0"
+theme_override_font_sizes/font_size = 6
+text = "5000"
+
+[node name="CoinImage" type="TextureRect" parent="CoinsLabel" unique_id=852481855]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -1.0
+offset_right = -3.0
+offset_bottom = 6.0
+texture = ExtResource("3_aac20")
+
+[node name="TimeLeftLabel" type="Label" parent="." unique_id=1306397151]
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 32.0
+offset_bottom = 9.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 6
+text = "20:00"
+
+[node name="ClockImage" type="TextureRect" parent="TimeLeftLabel" unique_id=1665414376]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -1.0
+offset_right = -3.0
+offset_bottom = 6.0
+texture = ExtResource("2_f5cxw")
+
+[node name="GameOverPanel" type="TextureRect" parent="." unique_id=1153691744]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -250.5
+offset_right = 88.0
+offset_bottom = -119.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_7vp6q")
+
+[node name="Win" type="Control" parent="GameOverPanel" unique_id=827951605]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WinTextureRect" type="TextureRect" parent="GameOverPanel/Win" unique_id=1776973989]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.5
+offset_right = 169.0
+offset_bottom = 103.5
+texture = ExtResource("9_y220t")
+
+[node name="WinLabel" type="Label" parent="GameOverPanel/Win" unique_id=4478640]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -42.5
+offset_right = 223.0
+offset_bottom = 157.5
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 12
+text = "YOU HAVE WON!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lose" type="Control" parent="GameOverPanel" unique_id=970251641]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LoseTextureRect" type="TextureRect" parent="GameOverPanel/Lose" unique_id=105017569]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.5
+offset_right = 169.0
+offset_bottom = 103.5
+texture = ExtResource("8_jcn1r")
+
+[node name="DeadLabel" type="Label" parent="GameOverPanel/Lose" unique_id=779448140]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -42.5
+offset_right = 223.0
+offset_bottom = 113.5
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 12
+text = "YOU ARE DEAD!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverTimeLabel" type="Label" parent="GameOverPanel/Lose" unique_id=1673602761]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 1.5
+offset_right = 223.0
+offset_bottom = 156.5
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 12
+text = "TIME LEFT: 00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" parent="GameOverPanel" unique_id=1650802076 instance=ExtResource("9_uegxj")]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 107.5
+offset_right = 117.0
+offset_bottom = 127.5
+
+[connection signal="pressed" from="GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]

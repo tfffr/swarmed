@@ -45,8 +45,8 @@ _data = {
 }
 
 [node name="Coin" type="Area2D" unique_id=189838880]
-collision_layer = 0
-collision_mask = 2
+collision_layer = 16
+collision_mask = 18
 script = ExtResource("1_u0637")
 
 [node name="CoinSprite" type="Sprite2D" parent="." unique_id=916070889]
