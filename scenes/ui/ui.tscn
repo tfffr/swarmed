@@ -190,4 +190,12 @@ offset_top = 107.5
 offset_right = 117.0
 offset_bottom = 127.5
 
+[node name="UpgradeDialog" type="Control" parent="." unique_id=2017844270]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [connection signal="pressed" from="GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]
