@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dqrk7hagymlrq" path="res://assets/textures/backgrounds/game-over.png" id="8_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://u5oxjbpqo8mq" path="res://scenes/ui/game_button.tscn" id="9_uegxj"]
 [ext_resource type="Texture2D" uid="uid://c2rrjef0jh6fg" path="res://assets/textures/backgrounds/game-won.png" id="9_y220t"]
+[ext_resource type="PackedScene" uid="uid://dbel4oet8ob4h" path="res://scenes/ui/upgrade_panel.tscn" id="11_4kltc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(1, 1, 0, 0.19607843)
@@ -22,6 +23,116 @@ bg_color = Color(1, 0, 0, 0.19607843)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y220t"]
 bg_color = Color(1, 0, 0, 0.67058825)
+
+[sub_resource type="Animation" id="Animation_4kltc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpgradeDialog/ShadowBackground:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UpgradeDialog/UpgradePanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, 218)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UpgradeDialog/UpgradePanel2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 218)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UpgradeDialog/UpgradePanel3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(182, 218)]
+}
+
+[sub_resource type="Animation" id="Animation_hl07w"]
+resource_name = "show_upgrades"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpgradeDialog/ShadowBackground:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 0.06666667), Color(0, 0, 0, 0.8627451)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UpgradeDialog/UpgradePanel:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(10, 218), Vector2(10, 52)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UpgradeDialog/UpgradePanel2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(96, 218), Vector2(96, 52)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UpgradeDialog/UpgradePanel3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(182, 218), Vector2(182, 52)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_swkix"]
+_data = {
+&"RESET": SubResource("Animation_4kltc"),
+&"show_upgrades": SubResource("Animation_hl07w")
+}
 
 [node name="UI" type="CanvasLayer" unique_id=596170979]
 process_mode = 3
@@ -197,5 +308,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ShadowBackground" type="ColorRect" parent="UpgradeDialog" unique_id=37269296]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8627451)
+
+[node name="UpgradePanel" parent="UpgradeDialog" unique_id=1073447467 instance=ExtResource("11_4kltc")]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 218.0
+offset_right = 110.0
+offset_bottom = 358.0001
+scale = Vector2(1e-05, 1e-05)
+
+[node name="UpgradePanel2" parent="UpgradeDialog" unique_id=1041800604 instance=ExtResource("11_4kltc")]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 218.0
+offset_right = 196.0
+offset_bottom = 358.00003
+scale = Vector2(0.8, 0.8)
+
+[node name="UpgradePanel3" parent="UpgradeDialog" unique_id=1748775293 instance=ExtResource("11_4kltc")]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 218.0
+offset_right = 282.0
+offset_bottom = 358.00003
+scale = Vector2(0.8, 0.8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2107095692]
+libraries/ = SubResource("AnimationLibrary_swkix")
 
 [connection signal="pressed" from="GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]
