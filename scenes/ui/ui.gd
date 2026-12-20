@@ -15,13 +15,21 @@ signal restart_requested
 @onready var lose: Control = $GameOverPanel/Lose
 @onready var restart_button: Button = $GameOverPanel/RestartButton
 @onready var game_over_time_label: Label = $GameOverPanel/Lose/GameOverTimeLabel
+@onready var upgrade_panel: UpgradePanel = $UpgradeDialog/UpgradePanel
+@onready var upgrade_panel_2: UpgradePanel = $UpgradeDialog/UpgradePanel2
+@onready var upgrade_panel_3: UpgradePanel = $UpgradeDialog/UpgradePanel3
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var upgrade_dialog: Control = $UpgradeDialog
+
 
 var secs_since_start := 0.
 var game_over_panel_has_shown := false
 
 
 func _ready() -> void:
+	upgrade_dialog.hide()
 	player.dead.connect(_on_player_death)
+	player.leveled_up.connect(_on_player_leveled_up)
 
 
 func _process(delta: float) -> void:
@@ -31,9 +39,9 @@ func _process(delta: float) -> void:
 	stamina_bar.value = player.current_stamina
 	health_bar.value = float(player.current_health)
 	coins_label.text = "%d/%d" % [player.coins_collected, player.next_lvl_requirement]
-	if _show_win() || _show_lose():
+	if _show_win() || _show_lose() || _show_upgrade():
 		return
-	_show_time_left()
+	_countdown()
 
 
 func _show_win() -> bool:
@@ -51,20 +59,29 @@ func _show_lose() -> bool:
 	return false
 
 
+func _show_upgrade() -> bool:
+	if upgrade_dialog.visible:
+		return true
+	return false
+
+
 func _show_game_over_panel() -> void:
-	get_tree().paused = true
 	if game_over_panel_has_shown:
 		return
+	_show_panel()
 	game_over_panel_has_shown = true
 	game_over_panel.visible = true
+	_animate_game_over_panel()
+
+
+func _animate_game_over_panel() -> void:
 	var tween := create_tween()
 	tween.tween_property(
 		game_over_panel, "position", Vector2(game_over_panel.position.x, 42.5), 3.
 	).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-func _show_time_left() -> void:
+func _countdown() -> void:
 	var time_left := int(game_duration_min * 60. - secs_since_start)
 	if time_left < 0:
 		time_left = 0
@@ -74,14 +91,6 @@ func _show_time_left() -> void:
 	game_over_time_label.text = "TIME LEFT: " + time_string
 
 
-func _on_restart_button_pressed() -> void:
-	_restart()
-
-
-func _on_player_death() -> void:
-	lose.visible = true
-	
-	
 func _restart() -> void:
 	get_tree().paused = false
 	restart_requested.emit()
@@ -90,3 +99,30 @@ func _restart() -> void:
 func get_game_progress() -> float:
 	var total_secs := game_duration_min * 60.
 	return clampf(secs_since_start / total_secs, 0., 1.)
+
+
+func _on_restart_button_pressed() -> void:
+	_restart()
+
+
+func _on_player_death() -> void:
+	lose.visible = true
+
+
+func _on_player_leveled_up() -> void:
+	_show_panel()
+	var panels := upgrade_dialog.get_children().filter(
+		func(node): return node is UpgradePanel
+	)
+	for panel in panels:
+		panel.roll_rarity()
+	if !panels.is_empty() && panels.all(
+		func(p): return p.rarity == UpgradePanel.UpgradeRarity.Common
+	):
+		panels.pick_random().set_rarity(UpgradePanel.UpgradeRarity.Uncommon)
+	animation_player.play("show_upgrades")
+
+
+func _show_panel() -> void:
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

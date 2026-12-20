@@ -2,14 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://djho53ww2v6aw" path="res://assets/textures/ui/upgrade-panel.png" id="1_naqhr"]
 [ext_resource type="FontFile" uid="uid://di8cfisxjfcj7" path="res://assets/fonts/my 3x5 tiny mono pixel font.ttf" id="2_07vy7"]
+[ext_resource type="Script" uid="uid://crkgpha5ka3e0" path="res://scenes/ui/upgrade_panel.gd" id="2_h3cs2"]
 [ext_resource type="Texture2D" uid="uid://cyh5nlkpuevne" path="res://assets/textures/upgrades/upgrade-damage.png" id="3_h3cs2"]
+[ext_resource type="Texture2D" uid="uid://djwl5ycmyty1y" path="res://assets/textures/ui/upgrade-panel-uncommon.png" id="3_hgys6"]
+[ext_resource type="Texture2D" uid="uid://cmiyj8ydn2v8s" path="res://assets/textures/ui/upgrade-panel-rare.png" id="4_0bo23"]
 [ext_resource type="PackedScene" uid="uid://u5oxjbpqo8mq" path="res://scenes/ui/game_button.tscn" id="4_yfgry"]
+[ext_resource type="Texture2D" uid="uid://c0xvn73b8h8b5" path="res://assets/textures/ui/upgrade-panel-epic.png" id="5_y41p1"]
 
 [node name="UpgradePanel" type="TextureRect" unique_id=1073447467]
 offset_right = 40.0
 offset_bottom = 40.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_naqhr")
+script = ExtResource("2_h3cs2")
+rarity_textures = Array[Texture2D]([ExtResource("1_naqhr"), ExtResource("3_hgys6"), ExtResource("4_0bo23"), ExtResource("5_y41p1")])
 
 [node name="UpgradeTitle" type="Label" parent="." unique_id=1624857038]
 layout_mode = 0

@@ -146,10 +146,10 @@ tracks/1/path = NodePath("UpgradeDialog/UpgradePanel:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.19999999),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(10, 154.00002), Vector2(10, 52)]
+"values": [Vector2(0, 154), Vector2(0, 52)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -158,10 +158,10 @@ tracks/2/path = NodePath("UpgradeDialog/UpgradePanel2:position")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.099999994, 0.3),
+"times": PackedFloat32Array(0.099999994, 0.29999998),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(96, 154), Vector2(96, 52)]
+"values": [Vector2(86, 154), Vector2(86, 52)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -170,10 +170,10 @@ tracks/3/path = NodePath("UpgradeDialog/UpgradePanel3:position")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.19999999, 0.4),
+"times": PackedFloat32Array(0.19999999, 0.39999998),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(182.00002, 154), Vector2(182, 52)]
+"values": [Vector2(172, 154), Vector2(172, 52)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -420,14 +420,14 @@ layout_mode = 0
 offset_left = 10.0
 offset_top = 218.0
 offset_right = 110.0
-offset_bottom = 358.00018
+offset_bottom = 358.00024
 
 [node name="UpgradePanel2" parent="UpgradeDialog" unique_id=1041800604 instance=ExtResource("11_4kltc")]
 layout_mode = 0
 offset_left = 96.0
 offset_top = 218.0
 offset_right = 196.0
-offset_bottom = 358.00012
+offset_bottom = 358.00015
 scale = Vector2(1e-05, 1e-05)
 
 [node name="UpgradePanel3" parent="UpgradeDialog" unique_id=1748775293 instance=ExtResource("11_4kltc")]
@@ -435,7 +435,7 @@ layout_mode = 0
 offset_left = 182.0
 offset_top = 218.0
 offset_right = 282.0
-offset_bottom = 358.00018
+offset_bottom = 358.0002
 scale = Vector2(1e-05, 1e-05)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2107095692]
