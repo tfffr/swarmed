@@ -20,7 +20,9 @@ signal restart_requested
 @onready var upgrade_panel_3: UpgradePanel = $UpgradeDialog/UpgradePanel3
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var upgrade_dialog: Control = $UpgradeDialog
-
+@onready var upgrade_panels := upgrade_dialog.get_children().filter(
+	func(node): return node is UpgradePanel
+)
 
 var secs_since_start := 0.
 var game_over_panel_has_shown := false
@@ -111,15 +113,12 @@ func _on_player_death() -> void:
 
 func _on_player_leveled_up() -> void:
 	_show_panel()
-	var panels := upgrade_dialog.get_children().filter(
-		func(node): return node is UpgradePanel
-	)
-	for panel in panels:
+	for panel in upgrade_panels:
 		panel.roll_rarity()
-	if !panels.is_empty() && panels.all(
+	if !upgrade_panels.is_empty() && upgrade_panels.all(
 		func(p): return p.rarity == UpgradePanel.UpgradeRarity.Common
 	):
-		panels.pick_random().set_rarity(UpgradePanel.UpgradeRarity.Uncommon)
+		upgrade_panels.pick_random().set_rarity(UpgradePanel.UpgradeRarity.Uncommon)
 	animation_player.play("show_upgrades")
 
 
