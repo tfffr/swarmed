@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_406e2")
-property = "speed"
+property = "normal_speed"
 icon = ExtResource("1_qpksk")
 title = "SPEED UPGRADE"
 description = "INCREASE HOW FAST YOU MOVE"

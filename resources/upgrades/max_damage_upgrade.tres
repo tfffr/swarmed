@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_bhtnh")
-property = "damage_max "
+property = "max_damage"
 icon = ExtResource("1_7k1bx")
 title = "DAMAGE UPGRADE"
 description = "INCREASE HOW MUCH IT HURTS"

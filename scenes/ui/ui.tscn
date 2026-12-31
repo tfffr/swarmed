@@ -2,11 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dq881ss2rpu73" path="res://scenes/ui/ui.gd" id="1_pfayw"]
 [ext_resource type="FontFile" uid="uid://di8cfisxjfcj7" path="res://assets/fonts/my 3x5 tiny mono pixel font.ttf" id="1_u7n8c"]
+[ext_resource type="Script" uid="uid://lxf4w7jigpk5" path="res://resources/upgrade_data.gd" id="2_4w2x3"]
 [ext_resource type="Texture2D" uid="uid://caxqxb26umr5n" path="res://assets/textures/ui/ui_clock.png" id="2_f5cxw"]
 [ext_resource type="Texture2D" uid="uid://bk5jg2h75lt45" path="res://assets/textures/ui/ui_coin.png" id="3_aac20"]
+[ext_resource type="Resource" uid="uid://d21tb4y03b6tq" path="res://resources/upgrades/fire_rate_upgrade.tres" id="3_svq4k"]
 [ext_resource type="Texture2D" uid="uid://beni5rpkov8c5" path="res://assets/textures/ui/ui_heart.png" id="4_0dwhk"]
+[ext_resource type="Resource" uid="uid://cgtgyb2gj7mdh" path="res://resources/upgrades/magnet_upgrade.tres" id="4_ygedu"]
+[ext_resource type="Resource" uid="uid://fwle40c0d6gd" path="res://resources/upgrades/max_damage_upgrade.tres" id="5_oopc8"]
 [ext_resource type="Texture2D" uid="uid://b3v4l8v4egxla" path="res://assets/textures/ui/stamina.png" id="5_pfayw"]
+[ext_resource type="Resource" uid="uid://djd5pgwpund8h" path="res://resources/upgrades/max_health_upgrade.tres" id="6_qmss2"]
 [ext_resource type="Texture2D" uid="uid://cx85fxnf26sok" path="res://assets/textures/ui/restart-panel.png" id="7_7vp6q"]
+[ext_resource type="Resource" uid="uid://btqjva1bd7ajw" path="res://resources/upgrades/min_damage_upgrade.tres" id="7_26a3v"]
+[ext_resource type="Resource" uid="uid://bseo1o4dve4l3" path="res://resources/upgrades/speed_upgrade.tres" id="8_fv78h"]
 [ext_resource type="Texture2D" uid="uid://dqrk7hagymlrq" path="res://assets/textures/backgrounds/game-over.png" id="8_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://u5oxjbpqo8mq" path="res://scenes/ui/game_button.tscn" id="9_uegxj"]
 [ext_resource type="Texture2D" uid="uid://c2rrjef0jh6fg" path="res://assets/textures/backgrounds/game-won.png" id="9_y220t"]
@@ -233,6 +240,7 @@ _data = {
 [node name="UI" type="CanvasLayer" unique_id=596170979]
 process_mode = 3
 script = ExtResource("1_pfayw")
+possible_upgrades = Array[ExtResource("2_4w2x3")]([ExtResource("3_svq4k"), ExtResource("4_ygedu"), ExtResource("5_oopc8"), ExtResource("6_qmss2"), ExtResource("7_26a3v"), ExtResource("8_fv78h")])
 
 [node name="StaminaBar" type="ProgressBar" parent="." unique_id=1489210608]
 offset_left = 4.0

@@ -6,6 +6,9 @@ signal restart_requested
 #@export var game_duration_min := 0.1
 @export var game_duration_min := 0.5
 @export var player: Player = null
+@export var possible_upgrades: Array[UpgradeData]
+
+@onready var possible_upgrades_copy := possible_upgrades.duplicate()
 @onready var stamina_bar: ProgressBar = $StaminaBar
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var coins_label: Label = $CoinsLabel
@@ -113,13 +116,23 @@ func _on_player_death() -> void:
 
 func _on_player_leveled_up() -> void:
 	_show_panel()
-	for panel in upgrade_panels:
+	for panel: UpgradePanel in upgrade_panels:
 		panel.roll_rarity()
 	if !upgrade_panels.is_empty() && upgrade_panels.all(
 		func(p): return p.rarity == UpgradePanel.UpgradeRarity.Common
 	):
 		upgrade_panels.pick_random().set_rarity(UpgradePanel.UpgradeRarity.Uncommon)
+	for panel: UpgradePanel in upgrade_panels:
+		var random_upgrade: UpgradeData = possible_upgrades.pick_random()
+		panel.setup(random_upgrade, player)
 	animation_player.play("show_upgrades")
+
+
+func remove_min_damage_from_upgrade_panel(upgrade: UpgradeData) -> void:
+	if player.min_damage + 5 > player.max_damage:
+		var min_damage_upgrade: UpgradeData = possible_upgrades_copy.get(4)
+		possible_upgrades_copy.erase(min_damage_upgrade)
+	
 
 
 func _show_panel() -> void:

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_hutf3")
-property = "damage_min"
+property = "min_damage"
 icon = ExtResource("1_j1apn")
 title = "DAMAGE UPGRADE"
 description = "INCREASE HOW MUCH IT HURTS"

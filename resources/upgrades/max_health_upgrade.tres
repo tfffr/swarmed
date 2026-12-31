@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_e5wbj")
-property = "max_health "
+property = "max_health"
 icon = ExtResource("1_63vdw")
 title = "LIFE UPGRADE"
 description = "INCREASE MAX HP AND REFILL YOUR HEALTH"
